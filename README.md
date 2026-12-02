@@ -16,7 +16,7 @@ It is a [GitHub action](https://github.com/features/actions), that does the foll
 ### Setting up
 Create the file `.github/workflows/release.yml` at the root of your repo, providing at least the following inputs:
 - `github-token` (who does create release PR)
-- `npm-token` (who does publish NPM package)
+- `npm-token`, optional - token for npm publishing; omit when using [trusted publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/).
 - `node-version`, optional - which node version to use for running unit tests.
 - `node-version-file`, optional - which file containing node version to use for running unit tests. If node-version and node-version-file are both provided the action will use version from node-version.
 - `default-branch`, optional - branch to open release PR against.
