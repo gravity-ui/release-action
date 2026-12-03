@@ -20,8 +20,8 @@ inputs:
     description: PAT of a GitHub user which creates release PR
     required: true
   npm-token:
-    description: PAT of an NPM user which publishes the package
-    required: true
+    description: npm token for token-based publishing. Not required when using trusted publishing (OIDC)
+    required: false
   default-branch:
     description: branch to open release PR against (detected by default)
     required: false
