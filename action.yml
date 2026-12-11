@@ -10,6 +10,10 @@ inputs:
     description: Package manager to use
     required: false
     default: 'npm'
+  cache:
+    description: Cache package-manager dependencies. Set to false to disable caching
+    required: false
+    default: 'true'
   node-version-file:
     description: File containing Node.js version to use for running linters, tests, etc
     required: false
@@ -82,7 +86,8 @@ runs:
         node-version-file: ${{ inputs.node-version-file }}
         node-version: ${{ inputs.node-version }}
         registry-url: 'https://registry.npmjs.org'
-        cache: ${{ inputs.package-manager }}
+        cache: ${{ inputs.cache == 'true' && inputs.package-manager || '' }}
+        package-manager-cache: false
     - name: Install dependencies
       shell: bash
       run: |

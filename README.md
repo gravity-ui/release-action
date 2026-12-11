@@ -19,6 +19,7 @@ Create the file `.github/workflows/release.yml` at the root of your repo, provid
 - `npm-token`, optional - token for npm publishing; omit when using [trusted publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/).
 - `node-version`, optional - which node version to use for running unit tests.
 - `node-version-file`, optional - which file containing node version to use for running unit tests. If node-version and node-version-file are both provided the action will use version from node-version.
+- `cache`, optional - whether to cache package-manager dependencies. Defaults to `true`; set to `false` to disable caching.
 - `default-branch`, optional - branch to open release PR against.
 - `npm-dist-tag`, optional - if you want to release version of package with custom tag (e.g. alpha, beta, latest).
 - `prerelease`, optional - if set, create releases that are pre-major or pre-release version marked as pre-release on GitHub.
@@ -40,6 +41,13 @@ jobs:
           github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
           npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
 ```
+
+### Dependency caching
+
+Dependency caching is enabled by default for npm and pnpm. Set `cache: false` in the action's inputs
+to disable both explicit and automatic caching in `actions/setup-node`.
+
+[npm recommends disabling caching in release builds](https://docs.npmjs.com/trusted-publishers/#github-actions-configuration).
 
 ### Early development
 The action encourages "moving fast and breaking things" by preventing breaking changes from bumping major version
