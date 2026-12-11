@@ -19,6 +19,7 @@ Create the file `.github/workflows/release.yml` at the root of your repo, provid
 - `npm-token`, optional - token for npm publishing; omit when using [trusted publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/).
 - `node-version`, optional - which node version to use for running unit tests.
 - `node-version-file`, optional - which file containing node version to use for running unit tests. If node-version and node-version-file are both provided the action will use version from node-version.
+- `cache`, optional - whether to cache package-manager dependencies. Defaults to `true`; set to `false` to disable caching.
 - `default-branch`, optional - branch to open release PR against.
 - `npm-dist-tag`, optional - if you want to release version of package with custom tag (e.g. alpha, beta, latest).
 - `prerelease`, optional - if set, create releases that are pre-major or pre-release version marked as pre-release on GitHub.
@@ -40,6 +41,26 @@ jobs:
           github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
           npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
 ```
+
+### Dependency caching
+
+Dependency caching is enabled by default for backward compatibility. Set `cache: false` to disable
+both explicit and automatic dependency caching in `actions/setup-node`. This applies to npm and pnpm.
+
+[npm recommends disabling caching in release builds](https://docs.npmjs.com/trusted-publishers/#github-actions-configuration).
+To opt out, add `cache: false` to the action's inputs:
+
+```yaml
+- uses: gravity-ui/release-action@v2
+  with:
+    github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
+    npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
+    node-version: 24
+    cache: false
+```
+
+When using trusted publishing, omit `npm-token` and keep the required `id-token: write` permission
+on the publishing job. Changing the cache setting does not change publishing authentication.
 
 ### Early development
 The action encourages "moving fast and breaking things" by preventing breaking changes from bumping major version
