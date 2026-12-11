@@ -44,23 +44,10 @@ jobs:
 
 ### Dependency caching
 
-Dependency caching is enabled by default for backward compatibility. Set `cache: false` to disable
-both explicit and automatic dependency caching in `actions/setup-node`. This applies to npm and pnpm.
+Dependency caching is enabled by default for npm and pnpm. Set `cache: false` in the action's inputs
+to disable both explicit and automatic caching in `actions/setup-node`.
 
 [npm recommends disabling caching in release builds](https://docs.npmjs.com/trusted-publishers/#github-actions-configuration).
-To opt out, add `cache: false` to the action's inputs:
-
-```yaml
-- uses: gravity-ui/release-action@v2
-  with:
-    github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
-    npm-token: ${{ secrets.GRAVITY_UI_BOT_NPM_TOKEN }}
-    node-version: 24
-    cache: false
-```
-
-When using trusted publishing, omit `npm-token` and keep the required `id-token: write` permission
-on the publishing job. Changing the cache setting does not change publishing authentication.
 
 ### Early development
 The action encourages "moving fast and breaking things" by preventing breaking changes from bumping major version
